@@ -1,94 +1,141 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Về chúng tôi | We-novar-notha</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="index.html" class="logo">
-        <div class="logo-img-wrap">
-          <img src="assets/logo.png" alt="Logo CLB HCM-UTE DSC">
-        </div>
-        <div class="logo-text">
-          <span class="brand-name">We-novar-notha</span>
-          <span class="brand-sub">HCM-UTE DSC</span>
-        </div>
-      </a>
-      <nav class="nav">
-        <a href="index.html" class="nav-link">Trang chủ</a>
-        <a href="about.html" class="nav-link">Về chúng tôi</a>
-        <a href="contact.html" class="nav-link">Liên hệ</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Về chúng tôi | We-novar-notha</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-img-wrap">
+            <img src="assets/logo.png" alt="Logo CLB HCM-UTE DSC" />
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">We-novar-notha</span>
+            <span class="brand-sub">HCM-UTE DSC</span>
+          </div>
+        </a>
+        <nav class="nav">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="about.html" class="nav-link">Về chúng tôi</a>
+          <a href="contact.html" class="nav-link">Liên hệ</a>
+        </nav>
+      </div>
+    </header>
 
-  <main>
-    <div class="section-header">
-      <span class="hero-badge">👥 Đội ngũ 5 thành viên</span>
-      <h1 class="title">VỀ CHÚNG TÔI</h1>
-      <p class="section-desc">Di chuột để xem rõ từng thành viên và bấm vào thẻ để mở rộng thông tin cá nhân</p>
-    </div>
+    <main>
+      <div class="section-header">
+        <span class="hero-badge">👥 Đội ngũ 5 thành viên</span>
+        <h1 class="title">VỀ CHÚNG TÔI</h1>
+        <p class="section-desc">
+          Di chuột để xem rõ từng thành viên và bấm vào thẻ để mở rộng thông tin
+          cá nhân
+        </p>
+      </div>
 
-    <!-- =================================================================
+      <!-- =================================================================
          HÀNG NGANG 5 THÀNH VIÊN (Tự động đồng bộ Avatar & Tên từ bên dưới)
          ================================================================= -->
-    <section class="members-row" aria-label="Danh sách thành viên nhóm">
-      
-      <!-- ==================== MEMBER 1 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+      <section class="members-row" aria-label="Danh sách thành viên nhóm">
+        <!-- ==================== MEMBER 1 (TỰ CODE PHẦN NÀY) ==================== -->
 
-      <!-- ==================== MEMBER 2 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 2 (TỰ CODE PHẦN NÀY) ==================== -->
 
-      <!-- ==================== MEMBER 3 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 3 (TỰ CODE PHẦN NÀY) ==================== -->
+        <div
+          class="member-mini-card"
+          data-member="3"
+          role="button"
+          tabindex="0"
+        >
+          <div class="member-avatar-wrap">
+            <img
+              class="member-avatar"
+              src="assets/group-photo.jpg"
+              alt="Thành viên 3"
+            />
+          </div>
+          <h2 class="member-mini-name">Thành viên 3</h2>
+          <span class="member-click-hint">Xem profile ▼</span>
+        </div>
 
-      <!-- ==================== MEMBER 4 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 4 (TỰ CODE PHẦN NÀY) ==================== -->
 
-      <!-- ==================== MEMBER 5 (TỰ CODE PHẦN NÀY) ==================== -->
+        <!-- ==================== MEMBER 5 (TỰ CODE PHẦN NÀY) ==================== -->
+      </section>
 
-    </section>
-
-    <!-- =================================================================
+      <!-- =================================================================
          KHUNG MỞ RỘNG PROFILE PHÍA DƯỚI
          Mỗi thành viên tự chỉnh sửa / viết code vào đúng phần của mình bên dưới
          ================================================================= -->
-    <section id="profile-expand-wrapper" class="profile-expand-wrapper" aria-live="polite">
+      <section
+        id="profile-expand-wrapper"
+        class="profile-expand-wrapper"
+        aria-live="polite"
+      >
+        <!-- ==================== MEMBER 1 (TỰ CODE PHẦN NÀY) ==================== -->
 
-      <!-- ==================== MEMBER 1 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 2 (TỰ CODE PHẦN NÀY) ==================== -->
 
-      <!-- ==================== MEMBER 2 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 3 (TỰ CODE PHẦN NÀY) ==================== -->
+        <article class="profile-detail-card" data-panel="3" hidden>
+          <div class="profile-top">
+            <div class="profile-identity">
+              <img
+                class="profile-large-avatar"
+                src="assets/group-photo.jpg"
+                alt="Thành viên 3"
+              />
+              <div>
+                <h2 class="profile-name">Huỳnh Thị Hoài Phương</h2>
+                <span class="profile-role">Team Member • Developer</span>
+              </div>
+            </div>
+          </div>
 
-      <!-- ==================== MEMBER 3 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+          <div class="profile-body">
+            <h3>Giới thiệu sơ lược về bản thân</h3>
+            <ul class="profile-bio-list">
+              <li>
+                Sinh viên ngành Công nghệ Thông tin tại HCM-UTE, thích chinh
+                phục việc mới và khó, thích đọc, thích nghe nhạc.
+              </li>
+              <li>
+                Định hướng frontend, backend và làm việc nhóm hiệu quả với Git
+                &amp; GitHub.
+              </li>
+              <li>Châm ngôn: Sống vui mỗi ngày, ăn no, ngủ đủ</li>
+            </ul>
 
-      <!-- ==================== MEMBER 4 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+            <h3>Kỹ năng &amp; Quan tâm</h3>
+            <div class="profile-skills">
+              <span class="skill-tag">Git &amp; GitHub</span>
+              <span class="skill-tag">HTML/CSS</span>
+              <span class="skill-tag">JavaScript</span>
+            </div>
+          </div>
+        </article>
 
-      <!-- ==================== MEMBER 5 (TỰ CODE PHẦN NÀY) ==================== -->
-      
+        <!-- ==================== MEMBER 4 (TỰ CODE PHẦN NÀY) ==================== -->
 
-    </section>
-  </main>
+        <!-- ==================== MEMBER 5 (TỰ CODE PHẦN NÀY) ==================== -->
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <nav class="footer-nav">
-        <a href="index.html" class="footer-link">Trang chủ</a>
-        <a href="about.html" class="footer-link">Về chúng tôi</a>
-        <a href="contact.html" class="footer-link">Liên hệ</a>
-      </nav>
-      <p class="footer-copy">© 2026 HCM-UTE DSC • Nhóm We-novar-notha</p>
-    </div>
-  </footer>
+    <footer class="footer">
+      <div class="footer-inner">
+        <nav class="footer-nav">
+          <a href="index.html" class="footer-link">Trang chủ</a>
+          <a href="about.html" class="footer-link">Về chúng tôi</a>
+          <a href="contact.html" class="footer-link">Liên hệ</a>
+        </nav>
+        <p class="footer-copy">© 2026 HCM-UTE DSC • Nhóm We-novar-notha</p>
+      </div>
+    </footer>
 
-  <script src="js/main.js"></script>
-</body>
+    <script src="js/main.js"></script>
+  </body>
 </html>
