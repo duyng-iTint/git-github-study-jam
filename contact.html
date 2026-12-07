@@ -26,18 +26,58 @@
     </div>
   </header>
 
-  <main>
+  <main class="contact-section">
     <div class="section-header">
-      <span class="hero-badge">📬 Kết nối với nhóm</span>
-      <h1 class="title">LIÊN HỆ WE-NOVAR-NOTHA</h1>
-      
+      <span class="hero-badge">💬 Kết nối cùng We-novar-notha</span>
+      <h1 class="title">Liên hệ</h1>
+      <p class="section-desc">Gửi lời nhắn, góp ý hoặc câu hỏi của bạn cho nhóm trong khuôn khổ Git &amp; GitHub Study Jam 2026</p>
     </div>
-  <main class="placeholder">
-    <p>This page is under development.</p>
-    <p>Coming soon!</p>
+
+    <div class="contact-card">
+      <div class="contact-card-accent"></div>
+
+      <form id="contact-form" class="contact-form">
+        <!-- Text Input 1: Tên -->
+        <div class="contact-field">
+          <label for="contact-name">Tên</label>
+          <div class="input-with-icon">
+            <span class="field-icon" aria-hidden="true">👤</span>
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Nhập tên của bạn..."
+              required
+            >
+          </div>
+        </div>
+
+        <!-- Text Input 2: Nội dung -->
+        <div class="contact-field">
+          <label for="contact-content">Nội dung</label>
+          <div class="input-with-icon textarea-wrap">
+            <span class="field-icon" aria-hidden="true">✍️</span>
+            <textarea
+              id="contact-content"
+              name="content"
+              rows="5"
+              placeholder="Nhập nội dung bạn muốn gửi đến nhóm..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Nút Gửi -->
+        <button type="submit" class="btn-send">
+          <span>Gửi</span>
+          <span class="send-arrow" aria-hidden="true">🚀</span>
+        </button>
+
+        <!-- Thông báo phản hồi sau khi gửi -->
+        <div id="contact-feedback" class="contact-feedback" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </main>
-
-
 
   <footer class="footer">
     <div class="footer-inner">
