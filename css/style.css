@@ -21,19 +21,87 @@
   box-sizing: border-box;
 }
 
+/*===========================================================*/
+
 body {
   font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text-main);
-  background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 45%, #eff6ff 100%);
+  /* Dải màu sóng chuyển sắc tông xanh công nghệ */
+  background: linear-gradient(
+    125deg,
+    #f0f9ff 0%,
+    #77cdfc 22%,
+    #b7d6fe 45%,
+    #78f2ff 68%,
+    #8ccfff 85%,
+    #bbe4ff 100%
+  );
+  background-size: 350% 350%;
+  animation: colorWave 10s ease-in-out infinite;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Lớp ánh sáng phủ tạo hiệu ứng đỉnh sóng lướt qua và chớp nhẹ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+    radial-gradient(circle at 75% 75%, rgba(56, 189, 248, 0.35) 0%, transparent 50%);
+  background-size: 160% 160%;
+  animation: waveFlash 5s ease-in-out infinite;
+}
+
+/* Chuyển động sóng màu uốn lượn */
+@keyframes colorWave {
+  0% {
+    background-position: 0% 30%;
+  }
+  25% {
+    background-position: 50% 80%;
+  }
+  50% {
+    background-position: 100% 40%;
+  }
+  75% {
+    background-position: 40% 10%;
+  }
+  100% {
+    background-position: 0% 30%;
+  }
+}
+
+/* Nhịp chớp sáng nhẹ theo từng đợt sóng */
+@keyframes waveFlash {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(1) translate(0, 0);
+  }
+  35% {
+    opacity: 0.9;
+    transform: scale(1.06) translate(2%, -2%);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.02) translate(0, 0);
+  }
+  75% {
+    opacity: 0.95;
+    transform: scale(1.08) translate(-2%, 2%);
+  }
 }
 
 /* ================= HEADER & BRAND LOGO ================= */
 .header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(232, 244, 255, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
   position: sticky;
@@ -82,7 +150,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: #ffffff;
+  background: #000b61;
   border: 1px solid var(--border-color);
   padding: 4px;
   display: flex;
@@ -148,7 +216,7 @@ body {
 
 .nav-link.active {
   background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #ffffff;
+  color: #85fffd;
   box-shadow: 0 4px 14px rgba(29, 78, 216, 0.32);
 }
 
@@ -179,7 +247,7 @@ main {
   display: inline-block;
   background: var(--primary-light);
   color: var(--primary);
-  border: 1px solid #bfdbfe;
+  border: 1px solid #3224d3;
   font-weight: 700;
   font-size: 0.85rem;
   padding: 6px 16px;
@@ -208,7 +276,7 @@ main {
   max-width: 740px;
   margin: 0 auto 28px;
   padding: 10px;
-  background: #ffffff;
+  background: #0e2b53;
   border-radius: 20px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-lg);
@@ -638,15 +706,171 @@ main {
 }
 
 /* ================= CONTACT PAGE ================= */
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .contact-card {
-  max-width: 640px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  padding: 32px;
+  width: 100%;
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid #dbeafe;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(29, 78, 216, 0.12);
   text-align: left;
-  box-shadow: var(--shadow-md);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 52px rgba(29, 78, 216, 0.16);
+}
+
+.contact-card-accent {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, #38bdf8 100%);
+}
+
+.contact-form {
+  padding: 34px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-field label {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  letter-spacing: 0.2px;
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon .field-icon {
+  position: absolute;
+  left: 15px;
+  font-size: 1.05rem;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.input-with-icon.textarea-wrap .field-icon {
+  top: 14px;
+}
+
+.contact-field input[type="text"],
+.contact-field textarea {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  color: var(--text-main);
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.55;
+}
+
+.contact-field input[type="text"]::placeholder,
+.contact-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.contact-field input[type="text"]:hover,
+.contact-field textarea:hover {
+  border-color: #93c5fd;
+  background: #ffffff;
+}
+
+.contact-field input[type="text"]:focus,
+.contact-field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14);
+}
+
+.btn-send {
+  margin-top: 4px;
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-send:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(29, 78, 216, 0.36);
+  filter: brightness(1.04);
+}
+
+.btn-send:active {
+  transform: translateY(0);
+}
+
+.btn-send .send-arrow {
+  transition: transform 0.25s ease;
+}
+
+.btn-send:hover .send-arrow {
+  transform: translate(3px, -2px);
+}
+
+.contact-feedback {
+  display: none;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  animation: fadeInUp 0.35s ease;
+}
+
+.contact-feedback.show {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .contact-form {
+    padding: 26px 20px 28px;
+  }
 }
 
 /* ================= FOOTER (CÓ 3 LIÊN KẾT) ================= */

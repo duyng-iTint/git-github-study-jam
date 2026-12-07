@@ -84,3 +84,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+
+// 3. Xử lý gửi form ở trang Liên hệ (contact.html)
+  const contactForm = document.getElementById("contact-form");
+  const contactFeedback = document.getElementById("contact-feedback");
+
+  if (contactForm && contactFeedback) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const senderName = document.getElementById("contact-name").value.trim();
+      const messageContent = document.getElementById("contact-content").value.trim();
+
+      if (!senderName || !messageContent) return;
+
+      contactFeedback.textContent = `✓ Cảm ơn ${senderName}! Nhóm We-novar-notha đã nhận được nội dung của bạn.`;
+      contactFeedback.classList.add("show");
+      contactForm.reset();
+    });
+  }
